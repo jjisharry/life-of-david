@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free, 40-session Bible study on the life of David, with all 73 traditionally Davidic Psalms, historical notes, and reflection.">
+<meta name="color-scheme" content="light dark">
+<title>The Life of David | A 40-Session Bible Study</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="study.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the reading plan</a>
+<header class="top">
+ <div class="wrap top-inner">
+  <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt=""> David <span> / </span> A Scripture Study</a>
+  <div class="top-actions"><a href="#guide">Study guide</a><button type="button" id="theme" aria-pressed="false" hidden>Dark mode</button></div>
+ </div>
+</header>
+<main id="top">
+<section class="hero wrap" aria-labelledby="title">
+ <div class="hero-copy">
+ <p class="kicker"><span></span> A CHRONOLOGICAL BIBLE STUDY</p>
+ <h1 id="title">The Life of David</h1>
+ <p class="intro">A chronological Bible reading plan.</p>
+ <p class="stats">40 sessions <span>·</span> 7 acts <span>·</span> 73 Davidic Psalms</p>
+ </div>
+</section>
+<div class="wrap workspace">
+ <aside class="sidebar" aria-label="Reading progress and act navigation">
+  <div class="progress" id="progress-block">
+   <p class="eyebrow">YOUR READING JOURNEY</p>
+   <p class="count" id="count" aria-live="polite">0 of 40 complete</p>
+   <progress id="meter" max="40" value="0" aria-label="Completed sessions">0 of 40</progress>
+   <p class="storage" id="storage-note">Progress stays in this browser.</p>
+   <a class="next" id="resume" href="#session-1">Go to session 1 <span aria-hidden="true">↗</span></a>
+   <button type="button" id="reset" hidden>Reset progress</button>
+   <noscript><p>Enable JavaScript to save progress. All readings and notes are still available.</p></noscript>
+  </div>
+  <details class="act-nav" id="act-nav"><summary>Jump to an act</summary><nav class="toc" aria-label="Acts">%%TOC%%</nav></details>
+ </aside>
+ <div class="plan" id="plan">
+  <h2>Reading plan</h2>
+  <p class="section-intro">Open any session for the Scripture links, historical context, theological commentary, and a question to reflect on.</p>
+  <div class="filters" hidden><label><input type="checkbox" id="only"> Show incomplete only</label><button type="button" id="expand">Expand all visible sessions</button></div>
+  <p id="empty" hidden>All 40 sessions are complete. Turn off the filter to revisit the study.</p>
+  %%ACTS%%
+  <details class="guide" id="guide">
+   <summary><strong>How to use this study</strong></summary>
+   <p>Read the narrative and the paired psalms in any order within a session. Use the reflection question as a starting point for journaling or discussion. There is no required pace.</p>
+   <p>The story follows the main contours of Samuel and Kings, with Chronicles used for parallel accounts and the final act tracing David’s legacy. Some readings look backward or forward, and the biblical narratives do not date every event.</p>
+   <p><strong>About the psalms:</strong> The 73 here are the psalms traditionally associated with David through their Hebrew headings, using the numbering found in the NLT. A heading may connect a psalm with a scene without establishing when it was written. Except where a heading or parallel text identifies a connection, the placement is for thematic reading, not a claim about the psalm's date or authorship. <a href="https://bible.usccb.org/bible/psalms/0" target="_blank" rel="noopener noreferrer">Background on the Psalter</a>.</p>
+   <p>Scripture links open the <strong>New Living Translation (NLT)</strong> on Bible Gateway. Commentary is original to this study; the biblical text is not reproduced here. The closing sessions include a Christian reading of David's legacy.</p>
+   %%GUIDE%%
+   <p>No account is required. Progress is stored in this browser, not sent to a server. Clearing site data, switching browsers, or using a private tab can erase it or make it unavailable.</p>
+  </details>
+ </div>
+</div>
+</main>
+<footer class="wrap footer"><span>The Life of David · A Scripture Study</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
