@@ -18,8 +18,7 @@ for a in re.split(r'^# ACT ',main,flags=re.M)[1:]:
     for s in ss:
         n,title,tail=re.match(r'(\d+) — (.+)\n\s*\n\*\*Reading:\*\*(.*)', s, re.S).groups()
         n=int(n)
-        read,description=tail.strip().split('\n\n',1)
-        description=description.split('\n---')[0].strip()
+        read=tail.strip().split('\n\n',1)[0]
         if read.startswith('- '):
             readings=[l[2:] for l in read.splitlines() if l.startswith('- ')]
         else:
@@ -31,7 +30,7 @@ for a in re.split(r'^# ACT ',main,flags=re.M)[1:]:
                     readings.extend('1 Chronicles '+x for x in part[13:].split(', '))
                 else:
                     readings.append(part)
-        act['sessions'].append(dict(n=n,title=title,readings=readings,description=description))
+        act['sessions'].append(dict(n=n,title=title,readings=readings))
 
 expected=[int(v) for v in re.search(r'^3, [\d, ]+\.',appendices,re.M).group().strip('.').split(', ')]
 assert len(acts)==7 and len(expected)==len(set(expected))==73
@@ -42,9 +41,9 @@ assert set(psalms)==set(expected)|{2,89} and set(psalms.values())=={1}, psalms
 notes={}
 for line in (root/'src'/'commentary.txt').read_text().splitlines():
     if line.strip():
-        n,h,t,q=line.split('|')
-        assert int(n) not in notes and all(x.strip() for x in (h,t,q))
-        notes[int(n)]=(h,t,q)
+        n, historical=line.split('|',1)
+        assert int(n) not in notes and historical.strip()
+        notes[int(n)]=historical
 assert sorted(notes)==list(range(1,41))
 
 associations={3:'The heading names David’s flight from Absalom.',7:'The heading names Cush the Benjaminite; the event is unknown.',18:'The heading names rescue from Saul and other enemies, and the song parallels 2 Samuel 22.',30:'The heading associates the psalm with a dedication; its precise occasion is uncertain.',34:'The heading describes David feigning madness before Abimelech; 1 Samuel 21 calls the ruler Achish.',51:'The heading connects the psalm with Nathan’s visit after David went to Bathsheba.',52:'The heading names Doeg the Edomite and his report to Saul.',54:'The heading names the Ziphites’ report to Saul.',56:'The heading describes the Philistines seizing David in Gath.',57:'The heading describes David fleeing Saul into a cave; the cave is not named.',59:'The heading names Saul’s surveillance of David’s house.',60:'The heading associates the psalm with campaigns involving Aram and Edom.',63:'The heading names the wilderness of Judah; it does not date the event.',142:'The heading mentions a cave but does not say which one.'}
@@ -87,7 +86,7 @@ def link(ref):
 
 def session(s):
     n=s['n']
-    h,t,q=notes[n]
+    historical=notes[n]
     found=[x for x in (int(v[6:]) for v in s['readings'] if v.startswith('Psalm ')) if x in associations or x in extra]
     hints=''.join(f'<p class="note"><strong>Psalm {x}:</strong> {escape(associations.get(x) or extra[x])}</p>' for x in found)
     return f'''<details class="session" id="session-{n}" data-session="{n}">
@@ -95,10 +94,8 @@ def session(s):
   <div class="session-body">
   <h4>Read <span class="nlt">NLT</span></h4>
   <div class="readings">{''.join(reader(ref) for ref in s['readings'])}</div>
-  {hints}<p>{escape(s['description'])}</p>
-  <h4>Historical context</h4><p>{escape(h)}</p>
-  <h4>Theology</h4><p>{escape(t)}</p>
-  <p class="reflection"><strong>Reflect:</strong> {escape(q)}</p>
+  <h4>Historical context</h4><p class="historical-context">{escape(historical)}</p>
+  {hints}
   <label class="completion" hidden><input type="checkbox" aria-label="Mark session {n} complete"> Mark complete</label>
   </div></details>'''
 

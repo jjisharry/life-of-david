@@ -40,6 +40,10 @@ for path,heading in [('index.html','The Life of David'),('guide.html','Study Gui
 psalm_links=[link for link in guide.links if link.startswith('./#session-')]
 assert len(psalm_links)==73 and all(link.split('#',1)[1] in site.ids for link in psalm_links)
 assert any(parse_qs(urlsplit(link).query).get('search') == ['2 Samuel 7:8-16'] for link in guide.links)
+home=(public/'index.html').read_text()
+historical_notes=re.findall(r'<h4>Historical context</h4><p class="historical-context">(.*?)</p>',home)
+assert len(historical_notes)==40 and all(len(note.split())>=45 for note in historical_notes)
+assert not re.search(r'<h4>Theology</h4>|<strong>Reflect:</strong>|class="reflection"',home)
 refs=[]
 for link in site.links:
     p=urlsplit(link)
