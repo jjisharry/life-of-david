@@ -6,7 +6,7 @@ A static, no-account, mobile-first Bible study. The 40 sessions and seven acts f
 
 - `supplied-plan.md`: the original plan, including placement notes and themes.
 - `src/commentary.txt`: one UTF-8 line per session, `number|historical context|theology|reflection`.
-- `src/template.html`: page structure. `public/style.css` and `public/study.js`: layout and interaction.
+- `src/template.html`: reading-plan page; src/guide.html and src/menu.html define the Study Guide and shared left menu. `public/style.css` and `public/study.js`: layout and interaction.
 - Run `python3 src/build.py` (standard library only). The build checks all session IDs, act count, and the Psalm set and rejects duplicate entries.
 - Run `python3 tests/verify.py` and `node --check public/study.js`. Preview with `python3 -m http.server 8000 --directory public` and open `http://localhost:8000`. Use this rather than relying on browser-specific storage behavior for `file:` URLs.
 - Preserve existing session IDs. Progress and theme use local storage on the site origin; there is no account, database, analytics, or cross-device sync. Clearing site data will erase progress.

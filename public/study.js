@@ -9,7 +9,8 @@
   let saved = true;
   function unavailable() {
     saved = false;
-    $('storage-note').textContent = 'Storage unavailable. Progress is kept only while this page stays open.';
+    const note = $('storage-note');
+    if (note) note.textContent = 'Storage unavailable. Progress is kept only while this page stays open.';
   }
   function load(key) {
     try { return localStorage.getItem(key); }
@@ -26,8 +27,6 @@
       return new Set(Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 1 && n <= sessions.length) : []);
     } catch { return new Set(); }
   }
-  let done = deserialize(load(keys.done));
-  const flags = new Map(sessions.map(s => [Number(s.dataset.session), s.querySelector('input')]));
   function actualTheme() { return root.dataset.theme === 'auto' ? (media.matches ? 'dark' : 'light') : root.dataset.theme; }
   function setTheme(v) {
     root.dataset.theme = ['light','dark'].includes(v) ? v : 'auto';
@@ -44,6 +43,36 @@
     save(keys.theme, root.dataset.theme);
   });
   if (media.addEventListener) media.addEventListener('change', () => setTheme(root.dataset.theme));
+  window.addEventListener('storage', event => {
+    if (event.key === keys.theme || event.key === null) setTheme(load(keys.theme));
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) setTheme(load(keys.theme));
+  });
+  const menu = $('site-menu'), menuButton = $('menu-open');
+  if (menu && menuButton && typeof menu.showModal === 'function') {
+    menuButton.hidden = false;
+    menuButton.addEventListener('click', () => {
+      menu.showModal();
+      menuButton.setAttribute('aria-expanded', 'true');
+    });
+    menu.addEventListener('close', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.focus({preventScroll:true});
+    });
+    menu.addEventListener('click', event => {
+      if (event.target === menu || event.target.closest('a[href]')) menu.close();
+    });
+  } else if ($('menu-fallback')) {
+    $('menu-fallback').hidden = false;
+  }
+  if (!sessions.length) return;
+  if (window.location.hash === '#guide') {
+    window.location.replace('guide.html');
+    return;
+  }
+  let done = deserialize(load(keys.done));
+  const flags = new Map(sessions.map(s => [Number(s.dataset.session), s.querySelector('input')]));
   function syncBooleans() {
     for (const s of sessions) {
       const n = Number(s.dataset.session);
@@ -74,7 +103,7 @@
   }
   function reveal() {
     const hash = window.location.hash;
-    if (!/^#(?:session-\d+|act-\d+|guide|plan)$/.test(hash)) return;
+    if (!/^#(?:session-\d+|act-\d+|plan)$/.test(hash)) return;
     const target = $(hash.slice(1));
     if (!target) return;
     if (target.hidden || hash === '#plan' && done.size === sessions.length) { only.checked = false; refresh(); }
@@ -118,7 +147,6 @@
       done = deserialize(load(keys.done));
       refresh();
     }
-    if (event.key === keys.theme || event.key === null) setTheme(load(keys.theme));
   });
   refresh();
   if (window.location.hash) reveal();

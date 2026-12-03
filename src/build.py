@@ -110,11 +110,20 @@ sections=''.join(f'''<section id="act-{i}" class="act" aria-labelledby="act-titl
 themes=appendices.split('# APPENDIX C',1)[1].split('# APPENDIX D',1)[0]
 pairs=re.findall(r'^## \d+\. (.+)\n\n([^\n]+)',themes,re.M)
 assert len(pairs)==7
-guide=f'''<h4>The central passage</h4><p>{link('2 Samuel 7:8–16')} is the theological center of the plan. God’s promise to David carries the story beyond the achievements and failures of one king.</p>
-<h4>Seven themes to follow</h4><ul>{''.join(f'<li><strong>{escape(title)}.</strong> {escape(question)}</li>' for title,question in pairs)}</ul>
-<h4>Psalm index</h4><p class="note">Find each of the 73 traditionally Davidic Psalms by the session where it is read.</p>
-<ul class="chips">{''.join(f'<li><a href="#session-{next(s["n"] for s in entries if "Psalm "+str(p) in s["readings"])}" aria-label="Find Psalm {p} in the plan">{p}</a></li>' for p in expected)}</ul>'''
-html=(root/'src'/'template.html').read_text().replace('%%TOC%%',toc).replace('%%ACTS%%',sections).replace('%%GUIDE%%',guide)
-(public/'index.html').write_text(html)
+guide=f'''<h2>The central passage</h2><p>{link('2 Samuel 7:8–16')} is the theological center of the plan. God’s promise to David carries the story beyond the achievements and failures of one king.</p>
+<h2>Seven themes to follow</h2><ul>{''.join(f'<li><strong>{escape(title)}.</strong> {escape(question)}</li>' for title,question in pairs)}</ul>
+<h2>Psalm index</h2><p class="note">Find each of the 73 traditionally Davidic Psalms by the session where it is read.</p>
+<ul class="chips">{''.join(f'<li><a href="./#session-{next(s["n"] for s in entries if "Psalm "+str(p) in s["readings"])}" aria-label="Find Psalm {p} in the plan">{p}</a></li>' for p in expected)}</ul>'''
+def with_menu(page, current):
+    menu=(root/'src'/'menu.html').read_text(encoding='utf-8')
+    values={'PLAN': ' aria-current="location"', 'GUIDE': ' aria-current="page"'}
+    for place, value in values.items():
+        menu=menu.replace(f'%%{place}_CURRENT%%', value if place==current else '')
+    return page.replace('%%MENU%%',menu.rstrip())
+
+html=(root/'src'/'template.html').read_text(encoding='utf-8').replace('%%TOC%%',toc).replace('%%ACTS%%',sections)
+(public/'index.html').write_text(with_menu(html,'PLAN'),encoding='utf-8')
+guide_html=(root/'src'/'guide.html').read_text(encoding='utf-8').replace('%%GUIDE%%',guide)
+(public/'guide.html').write_text(with_menu(guide_html,'GUIDE'),encoding='utf-8')
 (root/'src'/'readings.json').write_text(json.dumps(catalog,indent=2)+'\n')
 print(f'Built {len(entries)} sessions, {len(acts)} acts, {len(expected)} Davidic Psalms plus {len(extra)} supplemental psalms, {sum(len(s["readings"]) for s in entries)} session links.')

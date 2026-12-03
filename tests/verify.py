@@ -24,6 +24,16 @@ assert all(link[1:] in site.ids for link in site.links if link.startswith('#'))
 assert len([i for i in site.ids if re.fullmatch(r'act-\d+',i)])==7
 assert len(site.checks)==len(set(site.checks))==40
 assert all((public/urlsplit(p).path).is_file() for p in site.assets)
+guide=Site()
+guide.feed((public/'guide.html').read_text())
+assert len(guide.ids)==len(set(guide.ids))
+assert all((public/urlsplit(p).path).is_file() for p in guide.assets)
+assert all(link[1:] in guide.ids for link in guide.links if link.startswith('#'))
+assert 'guide.html' in site.links and 'site-menu' in site.ids and 'site-menu' in guide.ids
+assert not guide.checks
+psalm_links=[link for link in guide.links if link.startswith('./#session-')]
+assert len(psalm_links)==73 and all(link.split('#',1)[1] in site.ids for link in psalm_links)
+assert any(parse_qs(urlsplit(link).query).get('search') == ['2 Samuel 7:8-16'] for link in guide.links)
 refs=[]
 for link in site.links:
     p=urlsplit(link)
@@ -31,9 +41,9 @@ for link in site.links:
         q=parse_qs(p.query)
         assert p.scheme=='https' and p.path=='/passage/' and q['version']==['NLT']
         refs+=q['search']
-assert len(refs)==162 and all('–' not in ref for ref in refs)
+assert len(refs)==161 and all('–' not in ref for ref in refs)
 assert set(['1 Chronicles 11-12','1 Chronicles 14','1 Chronicles 13','1 Chronicles 15-16','Zechariah 12:7-13:1']) <= set(refs)
 expected=[*range(3,10),*range(11,33),*range(34,42),*range(51,66),68,69,70,86,101,103,108,109,110,122,124,131,133,*range(138,146)]
 assert len(expected)==73
 assert Counter(int(ref.split()[1]) for ref in refs if re.fullmatch(r'Psalm \d+',ref)) == Counter([2,89,*expected])
-print('PASS: 40 controls, 7 acts, 73+2 unique Psalms, all anchors/assets and all 162 NLT URLs.')
+print('PASS: 40 controls, 7 acts, 73+2 unique Psalms, all anchors/assets and all 161 session NLT URLs, and 73 guide links.')
