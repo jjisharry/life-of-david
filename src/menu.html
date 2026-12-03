@@ -1,0 +1,26 @@
+<header class="site-bar"><div class="wrap site-bar-inner">
+ <button class="menu-trigger" id="menu-open" type="button" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  <span>Menu</span>
+ </button>
+ <nav id="menu-fallback" aria-label="Site" hidden><a href="./#plan">Reading plan</a> · <a href="guide.html">Study Guide</a></nav>
+ <noscript><nav aria-label="Site"><a href="./#plan">Reading plan</a> · <a href="guide.html">Study Guide</a></nav></noscript>
+</div></header>
+<dialog class="site-drawer" id="site-menu" aria-labelledby="menu-title">
+ <div class="drawer-heading">
+  <p id="menu-title">The Life of David</p>
+  <form method="dialog"><button class="icon-button" type="submit" aria-label="Close menu" autofocus>
+   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button></form>
+ </div>
+ <nav class="drawer-nav" aria-label="Site">
+  <a href="./#plan"%%PLAN_CURRENT%%>Reading plan</a>
+  <a href="guide.html"%%GUIDE_CURRENT%%>Study Guide</a>
+ </nav>
+ <div class="drawer-theme"><span>Appearance</span>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" data-next-theme="dark" hidden>
+   <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+   <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/></svg>
+  </button>
+ </div>
+</dialog>

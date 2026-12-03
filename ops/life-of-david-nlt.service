@@ -1,0 +1,21 @@
+[Unit]
+Description=The Life of David licensed NLT reader
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=api-key:/etc/life-of-david-nlt/api-key
+StateDirectory=life-of-david-nlt
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -I /srv/life-of-david/nlt/nlt_server.py
+Restart=on-failure
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
