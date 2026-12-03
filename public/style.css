@@ -79,7 +79,6 @@ h2{font-size:clamp(1.9rem,3vw,2.5rem)}
 .act-head{margin-bottom:.65rem}
 .act-head .eyebrow{display:block}
 .session{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:.65rem;margin:.44rem 0;scroll-margin-block:.35rem}
-.session:target{outline:2px solid var(--focus);outline-offset:2px}
 .session>summary{list-style:none;display:flex;align-items:center;gap:.64rem;padding:.66rem .8rem;min-height:56px}
 .session>summary::-webkit-details-marker,.inline-reading>summary::-webkit-details-marker{display:none}
 .session>summary::after,.inline-reading>summary::after{content:"+";margin-inline-start:auto;color:var(--accent);font-size:1.35rem;line-height:1}

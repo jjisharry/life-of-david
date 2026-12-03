@@ -36,7 +36,7 @@ for path,heading in [('index.html','The Life of David'),('guide.html','Study Gui
     bar=re.search(r'<header class="site-bar">.*?</header>',page,re.S).group(0)
     assert 'id="menu-open"' in bar and '<h1' not in bar
     assert page.index(bar) < page.index('<main') < page.index(f'<h1 id="title">{heading}</h1>')
-    assert 'style.css?v=reading-expanders-1' in page
+    assert 'style.css?v=uniform-cards-1' in page
 psalm_links=[link for link in guide.links if link.startswith('./#session-')]
 assert len(psalm_links)==73 and all(link.split('#',1)[1] in site.ids for link in psalm_links)
 assert any(parse_qs(urlsplit(link).query).get('search') == ['2 Samuel 7:8-16'] for link in guide.links)
@@ -73,3 +73,5 @@ assert '.session[open]>summary::after,.inline-reading[open]>summary::after{conte
 assert '.session>summary::after,.inline-reading>summary::after{content:"+"' in css
 assert '.session[open] summary::after' not in css
 print('PASS: each summary icon is scoped to its own disclosure state.')
+
+assert ".session:target" not in css and ":focus-visible{outline:" in css
