@@ -36,7 +36,7 @@ for path,heading in [('index.html','The Life of David'),('guide.html','Study Gui
     bar=re.search(r'<header class="site-bar">.*?</header>',page,re.S).group(0)
     assert 'id="menu-open"' in bar and '<h1' not in bar
     assert page.index(bar) < page.index('<main') < page.index(f'<h1 id="title">{heading}</h1>')
-    assert 'style.css?v=nav-space-1' in page
+    assert 'style.css?v=scripture-library-1' in page
 psalm_links=[link for link in guide.links if link.startswith('./#session-')]
 assert len(psalm_links)==73 and all(link.split('#',1)[1] in site.ids for link in psalm_links)
 assert any(parse_qs(urlsplit(link).query).get('search') == ['2 Samuel 7:8-16'] for link in guide.links)
@@ -53,3 +53,9 @@ expected=[*range(3,10),*range(11,33),*range(34,42),*range(51,66),68,69,70,86,101
 assert len(expected)==73
 assert Counter(int(ref.split()[1]) for ref in refs if re.fullmatch(r'Psalm \d+',ref)) == Counter([2,89,*expected])
 print('PASS: 40 controls, 7 acts, 73+2 unique Psalms, all anchors/assets and all 161 session NLT URLs, and 73 guide links.')
+
+css=(public/'style.css').read_text()
+font_urls=re.findall(r"src:url\('([^']+\.woff2)'\)",css)
+assert sorted(font_urls)==['fonts/inter-roman.woff2','fonts/source-serif-4-roman.woff2']
+assert all((public/p).read_bytes().startswith(b'wOF2') for p in font_urls)
+print('PASS: both local WOFF2 font files are present.')

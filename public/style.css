@@ -1,6 +1,8 @@
-:root{color-scheme:light;--bg:#f9f6ef;--paper:#fffcf6;--ink:#27201b;--muted:#62574e;--accent:#864324;--line:#d9cbbb;--wash:#f3e8da;--bar:#a65d39;--focus:#86522a;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1917;--paper:#23201e;--ink:#f7eee1;--muted:#c6b7a9;--accent:#ffc08f;--line:#54443a;--wash:#302723;--bar:#e99764;--focus:#ffc08f}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1917;--paper:#23201e;--ink:#f7eee1;--muted:#c6b7a9;--accent:#ffc08f;--line:#54443a;--wash:#302723;--bar:#e99764;--focus:#ffc08f}
+@font-face{font-family:'Source Serif 4';src:url('fonts/source-serif-4-roman.woff2') format('woff2');font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:Inter;src:url('fonts/inter-roman.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#F8F5ED;--paper:#FFFCF6;--ink:#16243B;--muted:#4E5B6C;--accent:#6C5028;--line:#D7D0C1;--wash:#EFE7D5;--bar:#977036;--focus:#6C5028;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111D2F;--paper:#18263B;--ink:#F5F2E9;--muted:#B7C1D0;--accent:#E4C68F;--line:#384961;--wash:#24354C;--bar:#C2A373;--focus:#E4C68F}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111D2F;--paper:#18263B;--ink:#F5F2E9;--muted:#B7C1D0;--accent:#E4C68F;--line:#384961;--wash:#24354C;--bar:#C2A373;--focus:#E4C68F}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:1rem}
