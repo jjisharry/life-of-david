@@ -119,7 +119,7 @@ def with_menu(page, current, heading):
     values={'PLAN': ' aria-current="location"', 'GUIDE': ' aria-current="page"'}
     for place, value in values.items():
         menu=menu.replace(f'%%{place}_CURRENT%%', value if place==current else '')
-    return page.replace('%%MENU%%',menu.replace('%%PAGE_HEADING%%',escape(heading)).rstrip())
+    return page.replace('%%MENU%%',menu.rstrip()).replace('%%PAGE_HEADING%%',escape(heading))
 
 html=(root/'src'/'template.html').read_text(encoding='utf-8').replace('%%TOC%%',toc).replace('%%ACTS%%',sections)
 (public/'index.html').write_text(with_menu(html,'PLAN','The Life of David'),encoding='utf-8')
