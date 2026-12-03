@@ -14,7 +14,11 @@ input[type="checkbox"]{accent-color:var(--accent);width:1.25rem;height:1.25rem;f
 .skip{position:absolute;left:.5rem;top:-5rem;background:var(--paper);z-index:4;padding:.5rem}
 .skip:focus{top:.5rem}
 .wrap{width:min(100% - 2rem,69rem);margin-inline:auto}
-.site-top{padding-block:.35rem .15rem}
+.site-top{display:flex;align-items:center;gap:clamp(.55rem,2.5vw,1rem)}
+.site-top>.icon-button{flex:0 0 44px}
+.menu-links>nav{margin-block:.35rem}
+.guide-page>.site-top{padding-top:clamp(.35rem,2vw,1.25rem)}
+@media(max-width:30rem){.site-top h1{font-size:clamp(1.6rem,8.2vw,2.45rem)}}
 .icon-button{width:44px;height:44px;padding:0;display:inline-grid;place-items:center}
 .icon-button svg{width:22px;height:22px}
 html:has(.site-drawer[open]){overflow:hidden}

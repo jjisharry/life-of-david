@@ -31,6 +31,11 @@ assert all((public/urlsplit(p).path).is_file() for p in guide.assets)
 assert all(link[1:] in guide.ids for link in guide.links if link.startswith('#'))
 assert 'guide.html' in site.links and 'site-menu' in site.ids and 'site-menu' in guide.ids
 assert not guide.checks
+for path,heading in [('index.html','The Life of David'),('guide.html','Study Guide')]:
+    page=(public/path).read_text()
+    row=re.search(r'<div class="site-top">\s*(.*?)</div>',page,re.S).group(1)
+    assert re.fullmatch(r'<button [^>]*id="menu-open"[^>]*>.*?</button>\s*<h1 id="title">'+re.escape(heading)+r'</h1>\s*',row,re.S)
+    assert 'style.css?v=title-row-1' in page
 psalm_links=[link for link in guide.links if link.startswith('./#session-')]
 assert len(psalm_links)==73 and all(link.split('#',1)[1] in site.ids for link in psalm_links)
 assert any(parse_qs(urlsplit(link).query).get('search') == ['2 Samuel 7:8-16'] for link in guide.links)
