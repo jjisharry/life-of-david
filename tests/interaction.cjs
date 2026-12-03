@@ -56,6 +56,8 @@ assert.equal(state.get(doneKey),'[]');
 x=launch(new Map([[doneKey,'{broken']]),{dark:true});
 assert.equal(x.ids.count.textContent,'0 of 40 complete');
 assert.equal(x.ids.theme['aria-pressed'],'true');
+assert.equal(x.ids.theme.dataset.nextTheme,'light');
+assert.equal(x.ids.theme.title,'Switch to light mode');
 x=launch(new Map(),{blocked:true});
 assert.match(x.ids['storage-note'].textContent,/unavailable/i);
 assert.equal(x.ids.meter.value,0);

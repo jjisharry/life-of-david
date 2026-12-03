@@ -23,7 +23,7 @@ assert len(site.ids)==len(set(site.ids))
 assert all(link[1:] in site.ids for link in site.links if link.startswith('#'))
 assert len([i for i in site.ids if re.fullmatch(r'act-\d+',i)])==7
 assert len(site.checks)==len(set(site.checks))==40
-assert all((public/p).is_file() for p in site.assets)
+assert all((public/urlsplit(p).path).is_file() for p in site.assets)
 refs=[]
 for link in site.links:
     p=urlsplit(link)

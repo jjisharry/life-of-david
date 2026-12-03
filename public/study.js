@@ -32,7 +32,8 @@
   function setTheme(v) {
     root.dataset.theme = ['light','dark'].includes(v) ? v : 'auto';
     const dark = actualTheme() === 'dark';
-    theme.textContent = dark ? 'Light mode' : 'Dark mode';
+    theme.dataset.nextTheme = dark ? 'light' : 'dark';
+    theme.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     theme.setAttribute('aria-label', 'Dark mode');
     theme.setAttribute('aria-pressed', String(dark));
   }
