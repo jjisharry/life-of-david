@@ -80,10 +80,10 @@ h2{font-size:clamp(1.9rem,3vw,2.5rem)}
 .act-head .eyebrow{display:block}
 .session{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:.65rem;margin:.44rem 0;scroll-margin-block:.35rem}
 .session:target{outline:2px solid var(--focus);outline-offset:2px}
-.session summary{list-style:none;display:flex;align-items:center;gap:.64rem;padding:.66rem .8rem;min-height:56px}
-.session summary::-webkit-details-marker{display:none}
-.session summary::after{content:"+";margin-inline-start:auto;color:var(--accent);font-size:1.35rem;line-height:1}
-.session[open] summary::after{content:"−"}
+.session>summary{list-style:none;display:flex;align-items:center;gap:.64rem;padding:.66rem .8rem;min-height:56px}
+.session>summary::-webkit-details-marker,.inline-reading>summary::-webkit-details-marker{display:none}
+.session>summary::after,.inline-reading>summary::after{content:"+";margin-inline-start:auto;color:var(--accent);font-size:1.35rem;line-height:1}
+.session[open]>summary::after,.inline-reading[open]>summary::after{content:"−"}
 .num{font-size:.76rem;min-width:1.3rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .session.is-done .num{color:var(--accent)}
 .done-glyph{display:none}
@@ -108,7 +108,7 @@ h2{font-size:clamp(1.9rem,3vw,2.5rem)}
 
 .readings { display:grid; gap:.35rem; margin:.5rem 0 1rem; }
 .inline-reading { border:1px solid var(--line); border-radius:.55rem; padding:0 .8rem; min-width:0; }
-.inline-reading summary { cursor:pointer; padding:.65rem 0; min-height:44px; }
+.inline-reading>summary{list-style:none;display:flex;align-items:center;gap:.64rem;padding:.65rem 0;min-height:44px}
 .reading-panel { padding:0 0 .75rem; }
 .reading-panel a { display:inline-block; padding:.45rem 0; }
 .reading-panel select { font:inherit; max-width:100%; margin-left:.35rem; }

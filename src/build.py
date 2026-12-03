@@ -92,10 +92,10 @@ def session(s):
     return f'''<details class="session" id="session-{n}" data-session="{n}">
   <summary><span class="num" aria-hidden="true"><span class="plain-num">{n:02}</span><span class="done-glyph">✓</span></span><span class="sr-only">Session {n}. </span><strong>{escape(s['title'])}</strong></summary>
   <div class="session-body">
-  <h4>Read <span class="nlt">NLT</span></h4>
-  <div class="readings">{''.join(reader(ref) for ref in s['readings'])}</div>
   <h4>Historical context</h4><p class="historical-context">{escape(historical)}</p>
   {hints}
+  <h4>Read <span class="nlt">NLT</span></h4>
+  <div class="readings">{''.join(reader(ref) for ref in s['readings'])}</div>
   <label class="completion" hidden><input type="checkbox" aria-label="Mark session {n} complete"> Mark complete</label>
   </div></details>'''
 

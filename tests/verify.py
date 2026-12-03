@@ -36,7 +36,7 @@ for path,heading in [('index.html','The Life of David'),('guide.html','Study Gui
     bar=re.search(r'<header class="site-bar">.*?</header>',page,re.S).group(0)
     assert 'id="menu-open"' in bar and '<h1' not in bar
     assert page.index(bar) < page.index('<main') < page.index(f'<h1 id="title">{heading}</h1>')
-    assert 'style.css?v=scripture-library-1' in page
+    assert 'style.css?v=reading-expanders-1' in page
 psalm_links=[link for link in guide.links if link.startswith('./#session-')]
 assert len(psalm_links)==73 and all(link.split('#',1)[1] in site.ids for link in psalm_links)
 assert any(parse_qs(urlsplit(link).query).get('search') == ['2 Samuel 7:8-16'] for link in guide.links)
@@ -44,6 +44,11 @@ home=(public/'index.html').read_text()
 historical_notes=re.findall(r'<h4>Historical context</h4><p class="historical-context">(.*?)</p>',home)
 assert len(historical_notes)==40 and all(len(note.split())>=45 for note in historical_notes)
 assert not re.search(r'<h4>Theology</h4>|<strong>Reflect:</strong>|class="reflection"',home)
+session_bodies=home.split('<div class="session-body">')[1:]
+assert len(session_bodies)==40
+for session in session_bodies:
+    assert session.index('class="historical-context"') < session.index('class="readings"')
+    assert '<details class="inline-reading" data-reading=' in session
 refs=[]
 for link in site.links:
     p=urlsplit(link)
@@ -63,3 +68,8 @@ font_urls=re.findall(r"src:url\('([^']+\.woff2)'\)",css)
 assert sorted(font_urls)==['fonts/inter-roman.woff2','fonts/source-serif-4-roman.woff2']
 assert all((public/p).read_bytes().startswith(b'wOF2') for p in font_urls)
 print('PASS: both local WOFF2 font files are present.')
+
+assert '.session[open]>summary::after,.inline-reading[open]>summary::after{content:"−"}' in css
+assert '.session>summary::after,.inline-reading>summary::after{content:"+"' in css
+assert '.session[open] summary::after' not in css
+print('PASS: each summary icon is scoped to its own disclosure state.')
